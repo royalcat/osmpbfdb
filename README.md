@@ -58,3 +58,15 @@ Intended as a testing and benchmarking baseline.
 ---
 
 For most workloads `"lru"` is a good default. Pick `"ristretto"` for large caches or concurrent write-heavy access, `"weak"` when you don't want to bound memory at all, and `"none"` for benchmarks.
+
+## Build tags
+
+By default, zlib decompression uses the Go standard library (`compress/zlib`), even when `CGO_ENABLED=1`.
+
+Native libdeflate acceleration is opt-in via the `libdeflate` build tag:
+
+```bash
+CGO_ENABLED=1 go build -tags libdeflate ./...
+```
+
+This requires `libdeflate` development files and `pkg-config` (e.g. `libdeflate-dev` on Debian/Ubuntu).

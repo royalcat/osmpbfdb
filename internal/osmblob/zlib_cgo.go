@@ -1,5 +1,5 @@
-//go:build cgo
-// +build cgo
+//go:build cgo && libdeflate
+// +build cgo,libdeflate
 
 package osmblob
 
